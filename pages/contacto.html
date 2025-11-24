@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ModaExpress - Contacto</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f5f5f5;
+    }
+
+    header {
+        background:#fff;
+        padding:15px 20px;
+        box-shadow:0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+        font-size:2em;
+        font-weight:bold;
+        color:#ff4747;
+    }
+
+    /* Tarjeta */
+    .container {
+        max-width: 600px;
+        margin: 50px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+        text-align:center;
+        font-size: 30px;
+        margin-bottom: 20px;
+        color:#333;
+    }
+
+    label {
+        font-weight:bold;
+        display: block;
+        margin-top: 15px;
+        color:#444;
+    }
+
+    input, textarea {
+        width:100%;
+        padding:12px;
+        margin-top:8px;
+        border:1px solid #ccc;
+        border-radius:6px;
+        font-size:16px;
+        background:#fafafa;
+        transition:0.3s;
+    }
+
+    input:focus, textarea:focus {
+        border-color:#ff4747;
+        background:#fff;
+        box-shadow:0 0 5px rgba(255,71,71,0.4);
+    }
+
+    textarea {
+        height: 140px;
+        resize: none;
+    }
+
+    .btn {
+        width:100%;
+        padding:15px;
+        background:#ff4747;
+        color:white;
+        border:none;
+        border-radius:6px;
+        cursor:pointer;
+        font-size:17px;
+        margin-top:20px;
+        transition:0.3s;
+    }
+
+    .btn:hover {
+        background:#d93434;
+    }
+
+    .field-icon {
+        display:flex;
+        align-items:center;
+        gap:10px;
+        font-size:15px;
+        margin-top:10px;
+        color:#777;
+    }
+
+    /* Botón WhatsApp */
+    .whatsapp-btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 15px;
+        background: #25D366;
+        color: white;
+        font-size: 17px;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-top: 15px;
+        transition: 0.3s;
+    }
+
+    .whatsapp-btn:hover {
+        background: #1ebe5d;
+    }
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">ModaExpress</div>
+</header>
+
+<div class="container">
+
+    <h2>📩 Contáctanos</h2>
+
+    <label>Nombre</label>
+    <input type="text" placeholder="Tu nombre">
+    <div class="field-icon">🧑 Escribe tu nombre completo</div>
+
+    <label>Correo</label>
+    <input type="email" placeholder="Tu correo">
+    <div class="field-icon">📧 Necesitamos tu correo para responderte</div>
+
+    <label>Mensaje</label>
+    <textarea placeholder="Escribe tu mensaje aquí..."></textarea>
+    <div class="field-icon">✍️ Describe tu consulta</div>
+
+    <button class="btn">Enviar Mensaje</button>
+
+    <!-- Botón de WhatsApp -->
+    <a href="https://wa.me/51913760977" target="_blank" class="whatsapp-btn">
+        💬 Contactar por WhatsApp
+    </a>
+
+</div>
+
+</body>
+</html>

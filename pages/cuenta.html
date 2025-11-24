@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UDEAExpress - Cuenta</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ff4747;
+        }
+        .back-btn {
+            background-color: #ff4747;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .back-btn:hover {
+            background-color: #e63946;
+        }
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .account-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            color: #333;
+        }
+        .account-container h2 {
+            margin-bottom: 20px;
+            color: #ff4747;
+        }
+        .google-login-btn {
+            background-color: #4285f4;
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-bottom: 20px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .google-login-btn img {
+            width: 20px;
+            height: 20px;
+        }
+        .google-login-btn:hover {
+            background-color: #357ae8;
+        }
+        .divider {
+            margin: 20px 0;
+            position: relative;
+            color: #666;
+        }
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: #ddd;
+        }
+        .divider span {
+            background-color: #fff;
+            padding: 0 10px;
+        }
+        .form-section {
+            margin-bottom: 20px;
+        }
+        .form-section h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .form-section input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .form-section button {
+            background-color: #ff4747;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1em;
+        }
+        .form-section button:hover {
+            background-color: #e63946;
+        }
+        .switch-form {
+            margin-top: 15px;
+            color: #666;
+        }
+        .switch-form a {
+            color: #ff4747;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">ModaExpress</div>
+        <button class="back-btn" onclick="window.location.href='index.html'">Volver a Inicio</button>
+    </header>
+    
+    <div class="main-content">
+        <div class="account-container">
+            <h2>Mi Cuenta</h2>
+            
+            <!-- Botón de Google -->
+            <button class="google-login-btn" id="google-login">
+                <img src="../assets/google.png" alt="Google Icon">
+                Registrarse con Google
+            </button>
+            
+            <div class="divider">
+                <span>O</span>
+            </div>
+            
+            <!-- Formulario de Login -->
+            <div class="form-section" id="login-section">
+                <h3>Iniciar Sesión</h3>
+                <input type="email" id="login-email" placeholder="Correo electrónico" required>
+                <input type="password" id="login-password" placeholder="Contraseña" required>
+                <button id="login-btn">Iniciar Sesión</button>
+                <div class="switch-form">
+                    ¿No tienes cuenta? <a id="switch-to-register">Regístrate</a>
+                </div>
+            </div>
+            
+            <!-- Formulario de Registro (oculto por defecto) -->
+            <div class="form-section" id="register-section" style="display: none;">
+                <h3>Registrarse</h3>
+                <input type="text" id="register-name" placeholder="Nombre completo" required>
+                <input type="email" id="register-email" placeholder="Correo electrónico" required>
+                <input type="password" id="register-password" placeholder="Contraseña" required>
+                <button id="register-btn">Registrarse</button>
+                <div class="switch-form">
+                    ¿Ya tienes cuenta? <a id="switch-to-login">Inicia Sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        &copy; 2023 ModaExpress. Todos los derechos reservados.
+    </footer>
+
+<script>
+    // Redirigir a registro de Google
+    document.getElementById('google-login').addEventListener('click', () => {
+        window.open('https://accounts.google.com/signup', '_blank');
+    });
+
+    // Simular login
+    document.getElementById('login-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+        if (email && password) {
+            alert('Sesión iniciada. ¡Bienvenido!');
+            // Aquí podrías validar y procesar
+        } else {
+            alert('Por favor, completa todos los campos.');
+        }
+    });
+
+    // Simular registro
+    document.getElementById('register-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('register-name').value;
+        const email = document.getElementById('register-email').value;
+        const password = document.getElementById('register-password').value;
+        if (name && email && password) {
+            alert('Registro exitoso. ¡Bienvenido!');
+            // Aquí podrías procesar el registro
+        } else {
+            alert('Por favor, completa todos los campos.');
+        }
+    });
+
+    // Cambiar entre login y registro
+    document.getElementById('switch-to-register').addEventListener('click', () => {
+        document.getElementById('login-section').style.display = 'none';
+        document.getElementById('register-section').style.display = 'block';
+    });
+
+    document.getElementById('switch-to-login').addEventListener('click', () => {
+        document.getElementById('register-section').style.display = 'none';
+        document.getElementById('login-section').style.display = 'block';
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModaExpress - Accesorios</title>
+    <style>
+        /* Copia todos los estilos de la página principal aquí para consistencia */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        header {
+            background-color: #fff;
+            padding: 10px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ff4747;
+        }
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 20px;
+            display: flex;
+        }
+        .search-bar input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+        }
+        .search-bar button {
+            padding: 10px 15px;
+            background-color: #ff4747;
+            color: #fff;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .nav-btn {
+            background: none;
+            border: none;
+            color: #333;
+            cursor: pointer;
+            font-size: 1em;
+            padding: 10px;
+        }
+        .cart-btn {
+            position: relative;
+        }
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background-color: #ff4747;
+            color: #fff;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8em;
+        }
+        .navbar {
+            background-color: #fff;
+            padding: 10px 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar li {
+            cursor: pointer;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+        .navbar li:hover, .navbar li.active {
+            background-color: #ff4747;
+            color: #fff;
+        }
+        /* Slider Específico para Accesorios */
+        .category-slider {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .category-slider-container {
+            display: flex;
+            width: 300%; /* 3 slides */
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+        .category-slide {
+            width: 33.33%; /* 100% / 3 slides */
+            height: 100%;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+        .category-slide-content {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        .category-slide-content h3 {
+            font-size: 1.5em;
+            margin: 0;
+        }
+        .category-slide-content p {
+            font-size: 1em;
+            margin: 5px 0;
+        }
+        .main-content {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-right: 20px;
+        }
+        .sidebar h3 {
+            margin-top: 0;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar li {
+            margin-bottom: 10px;
+        }
+        .sidebar li input, .sidebar li select {
+            width: 100%;
+            padding: 5px;
+        }
+        .products {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 15px;
+        }
+        .product-name {
+            font-size: 1.2em;
+            margin: 0;
+            color: #333;
+        }
+        .product-rating {
+            color: #ffa500;
+            margin: 5px 0;
+        }
+        .product-price {
+            font-size: 1.2em;
+            color: #ff4747;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        .product-old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.9em;
+        }
+        .size-selector {
+            margin: 10px 0;
+        }
+        .size-selector label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .size-options {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .size-option {
+            padding: 5px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .size-option:hover {
+            background-color: #e0e0e0;
+        }
+        .size-option.selected {
+            background-color: #ff4747;
+            color: #fff;
+            border-color: #ff4747;
+        }
+        .quantity-selector {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .quantity-selector label {
+            font-weight: bold;
+        }
+        .quantity-selector input {
+            width: 50px;
+            padding: 5px;
+            text-align: center;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s ease;
+        }
+        .add-to-cart {
+            background-color: #ff4747;
+            color: #fff;
+        }
+        .add-to-cart:hover {
+            background-color: #e63946;
+        }
+        .featured {
+            background-color: #ffa500;
+            color: #fff;
+        }
+        .save-for-later {
+            background-color: #28a745;
+            color: #fff;
+        }
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 10px;
+        }
+        footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">UDEAExpress - Accesorios</div>
+        <div class="search-bar">
+            <input type="text" placeholder="Buscar accesorios...">
+            <button>Buscar</button>
+        </div>
+        <div class="header-actions">
+            <button class="nav-btn" id="account-btn">Cuenta</button>
+            <button class="nav-btn" id="contact-btn">Contacto</button>
+            <button class="nav-btn cart-btn" id="cart-btn">
+                🛒 Carrito
+                <span class="cart-count" id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+    
+    <nav class="navbar">
+        <ul>
+            <li onclick="window.location.href='index.html'">Volver a Inicio</li>
+            <li class="active">Accesorios</li>
+        </ul>
+    </nav>
+    
+    <!-- Slider Específico para Accesorios -->
+    <div class="category-slider">
+        <div class="category-slider-container">
+            <div class="category-slide" style="background-image: url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');">
+                <div class="category-slide-content">
+                    <h3>Accesorios para Todos</h3>
+                    <p>Bolsos, joyas y más</p>
+                </div>
+            </div>
+            <div class="category-slide" style="background-image: url('https://images.unsplash.com/photo-1506629905607-0b5b8b5b2b2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');">
+                <div class="category-slide-content">
+                    <h3>Ofertas en Accesorios</h3>
+                    <p>Descuentos en gorras y cinturones</p>
+                </div>
+            </div>
+            <div class="category-slide" style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');">
+                <div class="category-slide-content">
+                    <h3>Nuevos Accesorios</h3>
+                    <p>Lo último en moda accesorios</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <aside class="sidebar">
+            <h3>Filtros para Accesorios</h3>
+            <ul>
+                <li><label>Categoría:</label><br>
+                    <select>
+                        <option>Todas</option>
+                        <option>Hombre</option>
+                        <option>Mujer</option>
+                        <option>Niño</option>
+                    </select>
+                </li>
+                <li><label>Precio:</label><br>
+                    <input type="number" placeholder="Mín"> - <input type="number" placeholder="Máx">
+                </li>
+                <li><label>Marca:</label><br>
+                    <input type="text" placeholder="Buscar marca">
+                </li>
+            </ul>
+        </aside>
+        
+        <section class="products">
+            <!-- Producto 1 - Accesorio Hombre -->
+            <div class="product-card" data-category="hombre">
+                <img src="../assets/gorra4.webp" alt="Gorra Hombre" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">Gorra Deportiva Hombre</h3>
+                    <div class="product-rating">★★★★☆ (4.5)</div>
+                    <p class="product-price">$19.99 <span class="product-old-price">$24.99</span></p>
+                    <div class="size-selector">
+                        <label>Talla:</label>
+                        <div class="size-options" id="size-options-1">
+                            <div class="size-option" data-size="Única">Única</div>
+                        </div>
+                    </div>
+                    <div class="quantity-selector">
+                        <label>Cantidad:</label>
+                        <input type="number" value="1" min="1" id="qty-1">
+                    </div>
+                    <div class="button-group">
+                        <button class="btn featured">⭐ Destacado</button>
+                        <button class="btn save-for-later">❤️ Guardar</button>
+                    </div>
+                    <button class="btn add-to-cart" data-product="Gorra Deportiva Hombre" data-id="1">Agregar al Carrito</button>
+                </div>
+            </div>
+            
+            <!-- Producto 2 - Accesorio Mujer -->
+            <div class="product-card" data-category="mujer">
+                <img src="../assets/bolso1.webp" alt="Bolso Mujer" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">Bolso Elegante Mujer</h3>
+                    <div class="product-rating">★★★★★ (5.0)</div>
+                    <p class="product-price">$49.99 <span class="product-old-price">$59.99</span></p>
+                    <div class="size-selector">
+                        <label>Talla:</label>
+                        <div class="size-options" id="size-options-2">
+                            <div class="size-option" data-size="Única">Única</div>
+                        </div>
+                    </div>
+                    <div class="quantity-selector">
+                        <label>Cantidad:</label>
+                        <input type="number" value="1" min="1" id="qty-2">
+                    </div>
+                    <div class="button-group">
+                        <button class="btn featured">⭐ Destacado</button>
+                        <button class="btn save-for-later">❤️ Guardar</button>
+                    </div>
+                    <button class="btn add-to-cart" data-product="Bolso Elegante Mujer" data-id="2">Agregar al Carrito</button>
+                </div>
+            </div>
+            
+            <!-- Producto 3 - Accesorio Niño -->
+            <div class="product-card" data-category="niño">
+                <img src="../assets/gorra5.webp" alt="Gorra Niño" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">Gorra Infantil Niño</h3>
+                    <div class="product-rating">★★★☆☆ (3.8)</div>
+                    <p class="product-price">$14.99 <span class="product-old-price">$19.99</span></p>
+                    <div class="size-selector">
+                        <label>Talla:</label>
+                        <div class="size-options" id="size-options-3">
+                            <div class="size-option" data-size="Única">Única</div>
+                        </div>
+                    </div>
+                    <div class="quantity-selector">
+                        <label>Cantidad:</label>
+                        <input type="number" value="1" min="1" id="qty-3">
+                    </div>
+                    <div class="button-group">
+                        <button class="btn featured">⭐ Destacado</button>
+                        <button class="btn save-for-later">❤️ Guardar</button>
+                    </div>
+                    <button class="btn add-to-cart" data-product="Gorra Infantil Niño" data-id="3">Agregar al Carrito</button>
+                </div>
+            </div>
+            
+            <!-- Producto 3 - Accesorio Niño -->
+            <div class="product-card" data-category="niño">
+                <img src="../assets/bolso2.jpeg" alt="Gorra Niño" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">Riñonera Street Compact</h3>
+                    <div class="product-rating">★★★☆☆ (3.8)</div>
+                    <p class="product-price">$39.99 <span class="product-old-price">$49.99</span></p>
+                    <div class="size-selector">
+                        <label>Talla:</label>
+                        <div class="size-options" id="size-options-3">
+                            <div class="size-option" data-size="Única">Única</div>
+                        </div>
+                    </div>
+                    <div class="quantity-selector">
+                        <label>Cantidad:</label>
+                        <input type="number" value="1" min="1" id="qty-3">
+                    </div>
+                    <div class="button-group">
+                        <button class="btn featured">⭐ Destacado</button>
+                        <button class="btn save-for-later">❤️ Guardar</button>
+                    </div>
+                    <button class="btn add-to-cart" data-product="Gorra Infantil Niño" data-id="3">Agregar al Carrito</button>
+                </div>
+            </div>
+            <!-- Producto 3 - Accesorio Niño -->
+            <div class="product-card" data-category="niño">
+                <img src="../assets/lentes1.webp" alt="Gorra Niño" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">Lentes de Sol UV400 Premium</h3>
+                    <div class="product-rating">★★★☆☆ (3.8)</div>
+                    <p class="product-price">$45.99 <span class="product-old-price">$69.99</span></p>
+                    <div class="size-selector">
+                        <label>Talla:</label>
+                        <div class="size-options" id="size-options-3">
+                            <div class="size-option" data-size="Única">Única</div>
+                        </div>
+                    </div>
+                    <div class="quantity-selector">
+                        <label>Cantidad:</label>
+                        <input type="number" value="1" min="1" id="qty-3">
+                    </div>
+                    <div class="button-group">
+                        <button class="btn featured">⭐ Destacado</button>
+                        <button class="btn save-for-later">❤️ Guardar</button>
+                    </div>
+                    <button class="btn add-to-cart" data-product="Gorra Infantil Niño" data-id="3">Agregar al Carrito</button>
+                </div>
+            </div>
+            <!-- Producto 3 - Accesorio Niño -->
+            <div class="product-card" data-category="niño">
+                <img src="../assets/billetera.webp" alt="Gorra Niño" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">Billetera Leather Slim</h3>
+                    <div class="product-rating">★★★★☆ (4.8)</div>
+                    <p class="product-price">$39.99 <span class="product-old-price">$59.99</span></p>
+                    <div class="size-selector">
+                        <label>Talla:</label>
+                        <div class="size-options" id="size-options-3">
+                            <div class="size-option" data-size="Única">Única</div>
+                        </div>
+                    </div>
+                    <div class="quantity-selector">
+                        <label>Cantidad:</label>
+                        <input type="number" value="1" min="1" id="qty-3">
+                    </div>
+                    <div class="button-group">
+                        <button class="btn featured">⭐ Destacado</button>
+                        <button class="btn save-for-later">❤️ Guardar</button>
+                    </div>
+                    <button class="btn add-to-cart" data-product="Gorra Infantil Niño" data-id="3">Agregar al Carrito</button>
+                </div>
+            </div>
+
+<script>
+    // Contador global del carrito
+    let cartCount = 0;
+
+    // Función para actualizar el contador del carrito
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById('cart-count').textContent = cartCount;
+    }
+
+    // JavaScript para selección de talla
+    document.querySelectorAll('.size-options').forEach(options => {
+        options.addEventListener('click', (e) => {
+            if (e.target.classList.contains('size-option')) {
+                const isSelected = e.target.classList.contains('selected');
+                options.querySelectorAll('.size-option').forEach(opt => opt.classList.remove('selected'));
+                if (!isSelected) {
+                    e.target.classList.add('selected');
+                }
+            }
+        });
+    });
+
+    // JavaScript para agregar al carrito
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', (e) => {
+            const productCard = e.target.closest('.product-card');
+            const selectedSize = productCard.querySelector('.size-option.selected');
+            const quantity = parseInt(productCard.querySelector('input[type="number"]').value);
+            
+            if (!selectedSize) {
+                alert('Por favor, selecciona una talla antes de agregar al carrito.');
+                return;
+            }
+            
+            // Obtener datos del producto
+            const product = {
+                id: e.target.dataset.id,
+                name: e.target.dataset.product,
+                price: parseFloat(productCard.querySelector('.product-price').textContent.replace('$', '').split(' ')[0]),
+                size: selectedSize.dataset.size,
+                quantity: quantity,
+                image: productCard.querySelector('.product-image').src
+            };
+            
+            // Guardar en localStorage
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existing = cart.find(item => item.id === product.id && item.size === product.size);
+            if (existing) {
+                existing.quantity += quantity;
+            } else {
+                cart.push(product);
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Actualizar contador
+            updateCartCount();
+            
+            // Mostrar confirmación y redirigir
+            alert(`Producto "${product.name}" (Talla: ${product.size}) agregado al carrito.`);
+            window.open('carrito.html', '_blank'); // Redirige a la página del carrito
+        });
+    });
+
+    // JavaScript para el slider
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const indicators = document.querySelectorAll('.indicator');
+    
+    function showSlide(index) {
+        const sliderContainer = document.getElementById('slider-container');
+        sliderContainer.style.transform = `translateX(-${index * 25}%)`;
+        indicators.forEach((ind, i) => ind.classList.toggle('active', i === index));
+    }
+    
+    document.getElementById('prev').addEventListener('click', () => {
+        currentSlide = (currentSlide > 0) ? currentSlide - 1 : slides.length - 1;
+        showSlide(currentSlide);
+    });
+    
+    document.getElementById('next').addEventListener('click', () => {
+        currentSlide = (currentSlide < slides.length - 1) ? currentSlide + 1 : 0;
+        showSlide(currentSlide);
+    });
+    
+    indicators.forEach((ind, i) => {
+        ind.addEventListener('click', () => {
+            currentSlide = i;
+            showSlide(currentSlide);
+        });
+    });
+    
+    // Auto-play del slider
+    setInterval(() => {
+        currentSlide = (currentSlide < slides.length - 1) ? currentSlide + 1 : 0;
+        showSlide(currentSlide);
+    }, 4000);
+    
+    // Botones de navegación
+    document.getElementById('cart-btn').addEventListener('click', () => {
+        window.open('carrito.html', '_blank');
+    });
+    
+    // Inicializar contador al cargar
+    updateCartCount();
+</script>
